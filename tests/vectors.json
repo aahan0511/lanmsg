@@ -1,0 +1,60 @@
+{
+  "iters": 50000,
+  "kdf": [
+    {
+      "code": "a",
+      "key": "7413705b7262c182db6223d4979beba28cddc1f255746a7aaf03544a786c6450",
+      "room": "9dc12e8cb39602825aa08c3ad222515e"
+    },
+    {
+      "code": "hunter2",
+      "key": "0f99196d6635fade606e43098947f47d4eed72f4335f71bf1f59d6073756376e",
+      "room": "cadc5d37d79da55d65c309b38e9dcd82"
+    },
+    {
+      "code": "  spaces around  ",
+      "key": "3f96aca0573b77f24e0eae3585253c0047ee94890a922a7eae9782f4164577a9",
+      "room": "e230069ca593b0131e6e051b977fa673"
+    },
+    {
+      "code": "Case Sensitive",
+      "key": "fcbc6460f2163e00b16d7ff715a950f16153d8967222587405efde58e1d296e0",
+      "room": "374f057340aac5ae8ea499747b4dda90"
+    },
+    {
+      "code": "case sensitive",
+      "key": "e59c51b682b4234d1401d343874e8d1e17b7d121a6594702385942eb19ea0dbb",
+      "room": "3a8bdc96bded6cb39653e6e55b1f39c2"
+    },
+    {
+      "code": "café",
+      "key": "5e568d0ef394338c11f3f337a38d0189ee06c0e05a29aae17909cdb9727077aa",
+      "room": "95fdc8651bc7cdb44054919d688388a9"
+    },
+    {
+      "code": "日本語 📻",
+      "key": "4ac6546b4f55bc2d4552b6a25eddfd377a70db1d4226dc172273484b3424c3d5",
+      "room": "77e68bfb0adc9e9076f830f36a5bfa6a"
+    },
+    {
+      "code": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "key": "48fd3bd761faf49c9251d356aeaa3cc5ba14d3509e799dccdb2946859f81988e",
+      "room": "e8acef4d0992222eddeb264d36ffac5a"
+    }
+  ],
+  "secretbox": {
+    "key": "0f99196d6635fade606e43098947f47d4eed72f4335f71bf1f59d6073756376e",
+    "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYX",
+    "plaintext": "{\"k\":\"msg\",\"id\":\"00000000-0000-4000-8000-000000000000\",\"nick\":\"Quiet Otter\",\"color\":\"#25d366\",\"text\":\"hi ❤ `code`\",\"ts\":1700000000000}",
+    "c": "WMTBZ6GVGnZz8X7YuVN0lobjjYSVRyToZ3Bu0irOS7AL1blrPtJJiRGwyaHHq2yJwVjlN1b3yXszIYuCVexrmtAsmM24i2lzhXY6pGOt/KmM1b8sbkmkezN3KrXLEGAgcHijQEaBa3zl7QCHjg+flA7yVQ4RlMqFqlq0FBl+i9dNCgGULy70CiNtUkw9xSuXoUuwAmgiDEg="
+  },
+  "box": {
+    "a_sk": "0101010101010101010101010101010101010101010101010101010101010101",
+    "a_pk": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+    "b_sk": "0202020202020202020202020202020202020202020202020202020202020202",
+    "b_pk": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+    "nonce": "GBkaGxwdHh8gISIjJCUmJygpKissLS4v",
+    "plaintext": "{\"k\":\"msg\",\"id\":\"00000000-0000-4000-8000-000000000000\",\"nick\":\"Quiet Otter\",\"color\":\"#25d366\",\"text\":\"hi ❤ `code`\",\"ts\":1700000000000}",
+    "c": "R7hSGYyT4FPpbI6ZthEhWjxz5xmBWvyo1plQnEkWEuENQcV86jTs1EZNPabYWQdN9+kOedYPMblLjDQvyzThHQv7jDs1qrpo/Vh4qe//Sy50J85RQd2XAgXBVJR80g3TWF8McvLFvV88q3awuVnEMjLKHVcvFQHaf2flxlV5wDK8gVFDe7MBgs8IXkMQecXJ/nW5lEudBXc="
+  }
+}

@@ -3,7 +3,8 @@
 ## Files (`src/lanmsg/web/`)
 - `index.html`, `css/app.css`, `js/app.js` (UI), `js/crypto.js`, `js/md.js` (markdown subset), `js/emoji.js` (static list).
 - `vendor/nacl-fast.min.js`, `vendor/highlight.min.js` (common langs), `vendor/hljs-light.css`, `vendor/hljs-dark.css`.
-- No external requests ever. Plain `<script>` tags, no modules bundler.
+- `vendor/LICENSES.txt` (tweetnacl 1.0.3 Unlicense, highlight.js 11.12.0 BSD-3). `test.html` = manual crypto vector runner.
+- No external requests ever. Plain `<script>` tags, no modules bundler. CSP meta: `default-src 'none'`, script/style/connect `'self'`.
 
 ## Join screen
 - Radio motif: 📻 logo, "Tune in" input (type=password w/ show toggle), Enter/btn → join.

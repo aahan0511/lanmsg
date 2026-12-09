@@ -23,7 +23,7 @@ LICENSE  README.md  pyproject.toml
 - README: Windows firewall prompt needs admin to allow "Private networks"; Linux `firewall-cmd --add-port=8765/tcp` if needed; macOS allow incoming prompt.
 
 ## CI (`ci.yml`) — push + PR
-- `astral-sh/setup-uv`; `uv sync`; `uv run ruff check` + `ruff format --check`; `uv run pytest`.
+- `astral-sh/setup-uv` + `actions/setup-node`; `uv sync`; `uv run ruff check` + `ruff format --check`; `LANMSG_REQUIRE_NODE=1 uv run pytest` (JS crypto vectors must run, never skip).
 - Matrix: py 3.10, 3.13 × ubuntu, windows, macos.
 - Build job: `uv build`, check wheel contains web assets.
 

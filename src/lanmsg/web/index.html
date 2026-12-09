@@ -1,5 +1,80 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>lanmsg</title></head>
-<body><p>lanmsg web client not built yet.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>lanmsg</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/vendor/hljs-light.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="/static/vendor/hljs-dark.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+
+<main id="join" class="screen">
+  <div class="join-card">
+    <div class="logo">📻</div>
+    <h1>lanmsg</h1>
+    <p class="tag">LAN radio chat · end-to-end encrypted</p>
+    <form id="join-form" autocomplete="off">
+      <label for="code">Frequency</label>
+      <div class="code-row">
+        <input id="code" type="password" placeholder="Tune in… (any secret phrase)" spellcheck="false" autocomplete="off" autofocus>
+        <button type="button" id="code-show" class="ghost" title="Show / hide">👁</button>
+      </div>
+      <button type="submit" id="join-btn" class="primary">Tune in</button>
+      <div id="tuning" class="tuning" hidden><span class="spinner"></span> tuning… <span id="tuning-pct">0%</span></div>
+      <p id="join-error" class="error" role="alert"></p>
+    </form>
+    <div class="disclaimer">
+      Provided as-is, no warranty. Authors/hosts not responsible for any use or misuse. You are
+      responsible for following applicable laws and network policies. Messages are end-to-end
+      encrypted with your frequency; the host can see who connects, and may tune in to read a
+      frequency — you will always see "👁 visible to host" when they do.
+    </div>
+    <p class="license">lanmsg · AGPL-3.0-or-later · no data stored · refresh = fresh start</p>
+  </div>
+</main>
+
+<main id="chat" class="screen" hidden>
+  <header class="bar">
+    <span class="bar-logo">📻</span>
+    <div class="bar-info">
+      <button type="button" id="freq" class="freq" title="Show / hide frequency">••••</button>
+      <span id="count" class="count"></span>
+    </div>
+    <div class="nick-wrap">
+      <button type="button" id="nick-chip" class="nick-chip" title="Change nick"></button>
+      <form id="nick-form" class="nick-form" hidden>
+        <input id="nick-input" maxlength="32" spellcheck="false" autocomplete="off">
+        <button type="button" id="nick-roll" class="ghost" title="New color">🎲</button>
+        <button type="submit" class="ghost" title="Save">✓</button>
+      </form>
+    </div>
+    <button type="button" id="leave" class="leave" title="Leave frequency">Leave</button>
+  </header>
+  <div id="host-banner" class="banner host" hidden>👁 Visible to host — the host can read this frequency</div>
+  <div id="lost-banner" class="banner lost" hidden>signal lost, retuning…</div>
+  <section id="log" class="log" aria-live="polite"></section>
+  <button type="button" id="new-pill" class="new-pill" hidden>↓ new</button>
+  <footer class="composer">
+    <div class="emoji-wrap">
+      <button type="button" id="emoji-btn" class="ghost emoji-btn" title="Emoji">😊</button>
+      <div id="emoji-pop" class="emoji-pop" hidden></div>
+    </div>
+    <textarea id="input" rows="1" placeholder="Message" maxlength="16000" spellcheck="true"></textarea>
+    <span id="counter" class="counter" hidden></span>
+    <button type="button" id="send" class="send" title="Send (Enter)">➤</button>
+  </footer>
+</main>
+
+<script src="/static/vendor/nacl-fast.min.js"></script>
+<script src="/static/vendor/highlight.min.js"></script>
+<script src="/static/js/crypto.js"></script>
+<script src="/static/js/md.js"></script>
+<script src="/static/js/emoji.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
 </html>

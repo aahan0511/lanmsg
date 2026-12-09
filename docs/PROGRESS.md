@@ -1,5 +1,5 @@
 # Progress
-Now: M3 web client
+Now: M4 TUI
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
@@ -15,11 +15,11 @@ Now: M3 web client
 - [x] Tests: join/relay/presence/ban/kick/station/limits
 
 ## Milestone 3: Web client
-- [ ] Vendor tweetnacl.js + highlight.js into `web/vendor/`
-- [ ] Crypto module: KDF, room id, encrypt/decrypt + JS test vectors matching py (→ specs/crypto.md)
-- [ ] Join screen + disclaimer, chat UI, nick/color, emoji, markdown+highlight (→ specs/web-ui.md)
-- [ ] Dark/light theme
-- [ ] "Visible to host" banner, admin copies, HOST bubbles (`host` frame only)
+- [x] Vendor tweetnacl.js + highlight.js into `web/vendor/`
+- [x] Crypto module: KDF, room id, encrypt/decrypt + JS test vectors matching py (→ specs/crypto.md)
+- [x] Join screen + disclaimer, chat UI, nick/color, emoji, markdown+highlight (→ specs/web-ui.md)
+- [x] Dark/light theme
+- [x] "Visible to host" banner, admin copies, HOST bubbles (`host` frame only)
 
 ## Milestone 4: TUI
 - [ ] Textual app hosting uvicorn in-loop (→ specs/tui.md)
@@ -28,6 +28,7 @@ Now: M3 web client
 
 ## Milestone 5: CI/release
 - [ ] `ci.yml`, `release.yml`, PyPI trusted publisher setup notes (→ specs/packaging.md)
+- [ ] CI installs node + sets `LANMSG_REQUIRE_NODE=1` so JS crypto vectors never skip
 
 ## Next
 - v0.2 file upload + image preview + screenshot paste (→ specs/files.md)

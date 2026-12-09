@@ -6,8 +6,8 @@ All in browser, `web/js/crypto.js` on vendored `tweetnacl.js` (nacl-fast). No `c
 - `code.trim()` → NFC. Case-sensitive. Any non-empty string. No other rules.
 
 ## Key derivation
-- `key = PBKDF2-HMAC-SHA512(password=utf8(code), salt=utf8("lanmsg/v1/key"), iters=100_000, dkLen=32)`
-- HMAC-SHA512 built on `nacl.hash`. Target <1s on desktop; show "tuning…" spinner.
+- `key = PBKDF2-HMAC-SHA512(password=utf8(code), salt=utf8("lanmsg/v1/key"), iters=50_000, dkLen=32)`
+- HMAC-SHA512 built on `nacl.hash` only — no hand-written crypto primitives. ~0.7s desktop V8 (salt stays `v1`: unreleased). Iters lowered 100k → 50k pre-release (Dec 2026) for join speed; tradeoff: weak codes 2× cheaper to guess offline. Runs in 5k-iter chunks yielding to event loop; "tuning… N%" spinner.
 - `ITERS` constant in `crypto.js`; changing it = protocol version bump (salt `v2`).
 
 ## Room id
@@ -40,7 +40,9 @@ Admin never gets room key or code. Reads only per-message copies sealed to admin
 
 ## Test vectors
 - `tests/vectors.json`: code → key hex → room hex; fixed nonce+plaintext → box b64.
-- Python test checks all vectors (hashlib for KDF/room, PyNaCl for box). Manual `web/test.html` runs same vectors in JS.
+- Python test checks all vectors (hashlib for KDF/room, PyNaCl for box). Regenerate: `scripts/gen_vectors.py`.
+- JS: `scripts/check_js_vectors.mjs` (node, run by pytest if node installed, else skipped; `LANMSG_REQUIRE_NODE=1` → fail instead of skip, set in CI). Manual: `/static/test.html` + pick `tests/vectors.json`.
+- Copies: every outgoing room envelope (`hello`/`msg`/`nick`/`bye`) gets a copy while tuned in, plus `hello` copy right after `hpk`.
 
 ## Threat model / limits (document in README)
 - Host sees: IPs, room ids, timing, msg sizes, user counts. Not: codes, keys, nicks, text — except copies sent while host tuned in to a room (never code/key).

@@ -11,6 +11,7 @@ Python ≥3.10, uv, hatchling. Deps only: fastapi, uvicorn, websockets, textual,
 - test: `uv run pytest`
 - lint: `uv run ruff check && uv run ruff format --check`
 - build: `uv build`
+- crypto vectors: `uv run python scripts/gen_vectors.py > tests/vectors.json`; JS check `node scripts/check_js_vectors.mjs` (pytest runs it if node present)
 
 ## Rules
 - Low deps: never add runtime dep w/o asking.
