@@ -271,7 +271,8 @@ class Hub:
         for c in list(r.conns):
             c.send({"t": "presence", "count": count})
         self._emit("leave", conn=conn.id, ip=conn.ip, room=room, count=count)
-        if not r.conns:
+        # presence sends above may overflow other slow conns -> nested leave() may delete room
+        if not r.conns and self.rooms.get(room) is r:
             del self.rooms[room]
             if self.tuned.pop(room, None) is not None:
                 self._emit("tune", room=room, on=False)
