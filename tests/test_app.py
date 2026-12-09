@@ -1,3 +1,5 @@
+import time
+
 import pytest
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
@@ -8,6 +10,14 @@ from lanmsg.hub import Hub
 R1 = "c" * 32
 NONCE = "A" * 32
 BOX = "Ym94"
+
+
+def wait_empty(get, timeout=2.0):
+    """Server-side disconnect cleanup runs async after the client closes."""
+    deadline = time.monotonic() + timeout
+    while get() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    return not get()
 
 
 @pytest.fixture
@@ -37,7 +47,7 @@ def test_relay_over_ws(client, hub):
         assert b.receive_json() == {"t": "msg", "n": NONCE, "c": BOX}
         b.send_json({"t": "ping"})
         assert b.receive_json() == {"t": "pong"}
-    assert hub.rooms == {}
+    assert wait_empty(lambda: hub.rooms)
 
 
 def test_bad_join_closes(client):
@@ -59,7 +69,7 @@ def test_kick_closes(client, hub):
         with pytest.raises(WebSocketDisconnect) as e:
             ws.receive_json()
         assert e.value.code == 1008
-    assert hub.conns == {}
+    assert wait_empty(lambda: hub.conns)
 
 
 def test_locked_close_code(client, hub):

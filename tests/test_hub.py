@@ -331,7 +331,7 @@ def test_settings_from_ctor():
 def test_no_file_writes_in_src():
     src = Path(__file__).parent.parent / "src" / "lanmsg"
     pat = re.compile(r"open\([^)]*['\"][wax+]|write_text|write_bytes|FileHandler")
-    hits = [p for p in src.rglob("*.py") if pat.search(p.read_text())]
+    hits = [p for p in src.rglob("*.py") if pat.search(p.read_text(encoding="utf-8"))]
     assert hits == []
 
 
