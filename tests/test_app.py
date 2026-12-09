@@ -80,3 +80,22 @@ def test_locked_close_code(client, hub):
         with pytest.raises(WebSocketDisconnect) as e:
             ws.receive_json()
         assert e.value.code == 1013
+
+
+def test_leave_runs_when_handler_cancelled(hub, monkeypatch):
+    import asyncio
+
+    import lanmsg.app as app_mod
+
+    orig = app_mod._reader
+
+    async def slow_reader(ws, hub, conn):
+        await orig(ws, hub, conn)
+        await asyncio.sleep(0.3)  # teardown cancels handler while this sleeps
+
+    monkeypatch.setattr(app_mod, "_reader", slow_reader)
+    client = TestClient(create_app(hub))
+    with client.websocket_connect("/ws") as ws:
+        ws.send_json({"t": "join", "room": R1, "v": 1})
+        ws.receive_json()
+    assert wait_empty(lambda: hub.rooms)

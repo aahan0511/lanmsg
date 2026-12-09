@@ -69,10 +69,11 @@ def create_app(hub: Hub) -> FastAPI:
                 # flush error + close frame; give up on stuck (slow) clients
                 await asyncio.wait({tasks[1]}, timeout=2.0)
         finally:
+            # leave before awaiting: handler may itself be cancelled (shutdown, test teardown)
+            hub.leave(conn)
             for t in tasks:
                 t.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
-            hub.leave(conn)
 
     app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
     return app
