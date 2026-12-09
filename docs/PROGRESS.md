@@ -1,5 +1,5 @@
 # Progress
-Now: v0.1 done; first release pending (GitHub repo + PyPI publisher setup)
+Now: v0.1.0 released (PyPI + GitHub, 2026-12-09); next v0.2 files
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
@@ -17,7 +17,7 @@ Now: v0.1 done; first release pending (GitHub repo + PyPI publisher setup)
 ## Milestone 3: Web client
 - [x] Vendor tweetnacl.js + highlight.js into `web/vendor/`
 - [x] Crypto module: KDF, room id, encrypt/decrypt + JS test vectors matching py (→ specs/crypto.md)
-- [x] Join screen + disclaimer, chat UI, nick/color, emoji, markdown+highlight (→ specs/web-ui.md)
+- [x] Join screen + disclaimer, chat UI, nick/color, markdown+highlight (→ specs/web-ui.md)
 - [x] Dark/light theme
 - [x] "Visible to host" banner, admin copies, HOST bubbles (`host` frame only)
 
@@ -29,6 +29,16 @@ Now: v0.1 done; first release pending (GitHub repo + PyPI publisher setup)
 ## Milestone 5: CI/release
 - [x] `ci.yml`, `release.yml`, PyPI trusted publisher setup notes (→ specs/packaging.md)
 - [x] CI installs node + sets `LANMSG_REQUIRE_NODE=1` so JS crypto vectors never skip
+
+## Milestone 6: Polish (post-0.1.0)
+- [x] Web UI redesign (tuner panel, inline SVG icons, no emoji, picker removed) (→ specs/web-ui.md)
+- [x] TUI spacing: titled panels, padding, text badges instead of emoji (→ specs/tui.md)
+- [x] Faster tune-in: KDF 50k→20k iters, background precompute in Web Worker while typing (→ specs/crypto.md)
+- [x] Warm vintage-receiver palette, AA contrast both themes (→ specs/web-ui.md)
+- [x] Composer formatting toolbar + shortcuts (→ specs/web-ui.md)
+- [x] Live inline formatting in composer, own undo stack (→ specs/web-ui.md)
+- [x] Sticky code-block copy header, per-message copy, bubble spacing (→ specs/web-ui.md)
+- [x] Code input not a password field (no password-manager save/suggest) (→ specs/web-ui.md)
 
 ## Next
 - v0.2 file upload + image preview + screenshot paste (→ specs/files.md)

@@ -6,8 +6,8 @@ All in browser, `web/js/crypto.js` on vendored `tweetnacl.js` (nacl-fast). No `c
 - `code.trim()` → NFC. Case-sensitive. Any non-empty string. No other rules.
 
 ## Key derivation
-- `key = PBKDF2-HMAC-SHA512(password=utf8(code), salt=utf8("lanmsg/v1/key"), iters=50_000, dkLen=32)`
-- HMAC-SHA512 built on `nacl.hash` only — no hand-written crypto primitives. ~0.7s desktop V8 (salt stays `v1`: unreleased). Iters lowered 100k → 50k pre-release (Dec 2026) for join speed; tradeoff: weak codes 2× cheaper to guess offline. Runs in 5k-iter chunks yielding to event loop; "tuning… N%" spinner.
+- `key = PBKDF2-HMAC-SHA512(password=utf8(code), salt=utf8("lanmsg/v1/key"), iters=20_000, dkLen=32)`
+- HMAC-SHA512 built on `nacl.hash` only — no hand-written crypto primitives. ~0.25s node/V8 desktop (salt stays `v1`: unreleased). Iters history: 100k → 50k → 20k pre-release (Dec 2026) for join speed; tradeoff: weak codes 5× cheaper to guess offline vs 100k (2.5× vs 50k). Runs in 1k-iter chunks (~12ms each, 20 total) reporting progress. Web client runs it in a dedicated Web Worker (`js/kdf-worker.js`, `importScripts` nacl-fast + crypto.js; CSP `worker-src 'self'`) → zero main-thread KDF, typing never stutters; main-thread fallback only if `Worker` undefined. Precomputed while user types code (`app.js`, 250ms debounce, in-flight worker terminated on change), so join usually instant. Key returned as transferred Uint8Array, memory only, zeroed on leave.
 - `ITERS` constant in `crypto.js`; changing it = protocol version bump (salt `v2`).
 
 ## Room id

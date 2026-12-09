@@ -3,7 +3,7 @@
 > **Disclaimer:** Provided as-is, no warranty. Authors/hosts not responsible for any use or misuse.
 > You are responsible for following applicable laws and network policies. Messages are end-to-end
 > encrypted with your frequency; the host can see who connects, and may tune in to read a
-> frequency — clients always see "👁 visible to host" when they do.
+> frequency — clients always see "visible to host" when they do.
 
 LAN "radio" chat. Host runs `lanmsg`, others open `http://<host-ip>:8765` in a desktop browser,
 enter a frequency (any code), and chat with everyone tuned to the same code. No internet, no
@@ -24,7 +24,7 @@ Options: `--host 0.0.0.0`, `--port 8765`, `--max-users 50`, `--rate 10/5` (msgs/
 
 ## Security limits
 - Host sees IPs, room ids (hashes), timing, message sizes, user counts — not codes, keys, nicks or
-  text, except copies sent while the host is tuned in (room always shows "👁 visible to host").
+  text, except copies sent while the host is tuned in (room always shows "visible to host").
 - Weak/short codes can be guessed offline by the host; key derivation slows this, doesn't stop it.
 - The host serves the JavaScript: a malicious host could serve a backdoored page. Trust the host.
 - No forward secrecy, no sender authentication: anyone with the code can impersonate any nick.

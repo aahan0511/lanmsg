@@ -7,11 +7,11 @@ Version: v0.1 (current)
 - Encrypted chat — 2 browsers same code exchange msgs; server/TUI never see plaintext.
 - Alone mode — empty freq still sends, shows "no one tuned in".
 - Nick+color — random on load, editable, sent inside ciphertext.
-- Rich text — emoji picker, inline `code`, fenced ```lang blocks highlighted, copy btn, *bold* _italic_.
+- Rich text — inline `code`, fenced ```lang blocks highlighted, copy btn, *bold* _italic_.
 - Presence — user count from server; join/leave notices via encrypted hello/bye.
 - TUI dial — live freq list w/ users, msg rate, signal bar.
 - TUI admin — ban freq, ban IP from freq, ban IP global, unban, kick, station msg (freq/all), lock server, max users/room, rate limit, join URLs.
-- Host tune-in — TUI `t` on freq → live decrypted msgs from that moment, HOST replies; room shows "👁 visible to host" banner until tune-out.
+- Host tune-in — TUI `t` on freq → live decrypted msgs from that moment, HOST replies; room shows "visible to host" banner until tune-out.
 - Ephemeral — nothing written to disk; refresh/restart = gone.
 - CI — ruff+pytest matrix on push/PR; tag `v*` publishes to PyPI + GH release.
 - Docs — README (install, usage, firewall note, security limits, disclaimer), AGPL LICENSE.

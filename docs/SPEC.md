@@ -1,7 +1,7 @@
 # lanmsg
 
 ## Goal
-LAN "radio" chat. Host runs `lanmsg` → others open `http://<host-ip>:8765` → enter frequency (room code) → chat w/ everyone tuned to same code. No internet, no accounts, no storage. Refresh = everything gone. E2E encrypted w/ room code; host relays ciphertext only, unless host tunes in (room sees "👁 visible to host").
+LAN "radio" chat. Host runs `lanmsg` → others open `http://<host-ip>:8765` → enter frequency (room code) → chat w/ everyone tuned to same code. No internet, no accounts, no storage. Refresh = everything gone. E2E encrypted w/ room code; host relays ciphertext only, unless host tunes in (room sees "visible to host").
 
 ## Users
 - Host: runs package, admins via Textual TUI.
@@ -17,7 +17,7 @@ LAN "radio" chat. Host runs `lanmsg` → others open `http://<host-ip>:8765` →
 ## MVP features
 - Frequency join; empty freq → sit alone, can still send.
 - E2E encryption from code → [specs/crypto.md](specs/crypto.md)
-- WhatsApp-like web UI: bubbles, nick+color, emoji, markdown code + highlight → [specs/web-ui.md](specs/web-ui.md)
+- Web UI (tuner-panel look, no emoji in UI chrome): bubbles, nick+color, markdown code + highlight, KDF precompute while typing → [specs/web-ui.md](specs/web-ui.md)
 - WS relay hub, in-memory only → [specs/server.md](specs/server.md), [specs/protocol.md](specs/protocol.md)
 - Admin TUI: radio dial of active freqs, bans, kicks, station broadcasts, limits → [specs/tui.md](specs/tui.md)
 - Host tune-in: admin picks hashed freq → reads live msgs, replies as HOST; room shows banner → [specs/crypto.md](specs/crypto.md#host-tune-in)
