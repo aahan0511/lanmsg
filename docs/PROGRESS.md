@@ -1,5 +1,5 @@
 # Progress
-Now: M5 CI/release
+Now: v0.1 done; first release pending (GitHub repo + PyPI publisher setup)
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
@@ -27,8 +27,8 @@ Now: M5 CI/release
 - [x] Tune-in view: live decrypted feed, HOST reply input
 
 ## Milestone 5: CI/release
-- [ ] `ci.yml`, `release.yml`, PyPI trusted publisher setup notes (→ specs/packaging.md)
-- [ ] CI installs node + sets `LANMSG_REQUIRE_NODE=1` so JS crypto vectors never skip
+- [x] `ci.yml`, `release.yml`, PyPI trusted publisher setup notes (→ specs/packaging.md)
+- [x] CI installs node + sets `LANMSG_REQUIRE_NODE=1` so JS crypto vectors never skip
 
 ## Next
 - v0.2 file upload + image preview + screenshot paste (→ specs/files.md)

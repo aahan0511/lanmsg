@@ -25,14 +25,14 @@ LICENSE  README.md  pyproject.toml
 ## CI (`ci.yml`) — push + PR
 - `astral-sh/setup-uv` + `actions/setup-node`; `uv sync`; `uv run ruff check` + `ruff format --check`; `LANMSG_REQUIRE_NODE=1 uv run pytest` (JS crypto vectors must run, never skip).
 - Matrix: py 3.10, 3.13 × ubuntu, windows, macos.
-- Build job: `uv build`, check wheel contains web assets.
+- Lint job separate (ubuntu). Build job: `uv build` + `scripts/check_wheel.py` (wheel + sdist contain web assets).
 
 ## Release (`release.yml`) — tag `v*`
-- Verify tag == pyproject version.
+- Verify tag == pyproject version (`uv version --short`); rerun ruff + pytest before build.
 - `uv build` → upload artifact → `pypa/gh-action-pypi-publish` w/ trusted publishing (`id-token: write`, environment `pypi`). No API token.
-- Create GitHub release w/ dist files (`gh release create`).
+- After PyPI publish: GitHub release w/ dist files (`gh release create --generate-notes`).
 - `workflow_dispatch` input → publish to TestPyPI (environment `testpypi`).
-- One-time setup (README/CONTRIBUTING): add trusted publisher on PyPI + TestPyPI for repo/workflow/env.
+- One-time setup (README "Releasing"): add trusted publisher on PyPI + TestPyPI for repo/workflow/env.
 
 ## Disclaimer placement
 - README top section, `--help` epilog, TUI footer, web join screen. AGPL no-warranty clauses back it.

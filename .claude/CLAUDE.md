@@ -10,7 +10,8 @@ Python ≥3.10, uv, hatchling. Deps only: fastapi, uvicorn, websockets, textual,
 - run: `uv run lanmsg` (`--headless` w/o TUI)
 - test: `uv run pytest`
 - lint: `uv run ruff check && uv run ruff format --check`
-- build: `uv build`
+- build: `uv build && uv run python scripts/check_wheel.py` (asserts web assets in wheel+sdist)
+- release: bump pyproject version, push tag `v<version>` → `.github/workflows/release.yml`
 - crypto vectors: `uv run python scripts/gen_vectors.py > tests/vectors.json`; JS check `node scripts/check_js_vectors.mjs` (pytest runs it if node present)
 
 ## Rules

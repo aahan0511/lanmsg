@@ -31,5 +31,13 @@ Options: `--host 0.0.0.0`, `--port 8765`, `--max-users 50`, `--rate 10/5` (msgs/
 - Station messages are plaintext and visibly marked; HOST messages are authenticated.
 - Plain HTTP on the LAN: an active network attacker could also tamper with the served page.
 
+## Releasing (maintainers)
+1. Bump `version` in `pyproject.toml`, commit.
+2. `git tag v<version> && git push --tags` → CI tests, builds, publishes to PyPI, creates GitHub release.
+3. Dry run: Actions → Release → "Run workflow" → publishes to TestPyPI only.
+
+One-time: add trusted publisher on PyPI + TestPyPI (owner/repo, workflow `release.yml`,
+environment `pypi` / `testpypi`); create matching GitHub environments.
+
 ## License
 AGPL-3.0-or-later. See [LICENSE](LICENSE).
