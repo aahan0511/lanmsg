@@ -1,5 +1,5 @@
 # Progress
-Now: v0.1.0 released (PyPI + GitHub, 2026-12-09); next v0.2 files
+Now: v0.1.1 released (UI redesign, faster tune-in); next v0.2 files
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)

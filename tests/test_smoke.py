@@ -5,7 +5,7 @@ from lanmsg.__main__ import build_parser, main
 
 
 def test_version():
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
 
 
 def test_defaults():

@@ -1,6 +1,6 @@
 [project]
 name = "lanmsg"
-version = "0.1.0"
+version = "0.1.1"
 description = "LAN radio-style end-to-end encrypted chat: host runs a server + TUI, others join from a browser."
 readme = "README.md"
 requires-python = ">=3.10"
