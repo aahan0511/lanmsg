@@ -1,11 +1,11 @@
 # Progress
-Now: M1 scaffold
+Now: M2 server
 
 ## Milestone 1: Scaffold
-- [ ] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
-- [ ] CLI arg parsing + disclaimer in `--help`
-- [ ] LICENSE (AGPL-3.0 full text), README w/ disclaimer, firewall note
-- [ ] ruff + pytest config, smoke test
+- [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
+- [x] CLI arg parsing + disclaimer in `--help`
+- [x] LICENSE (AGPL-3.0 full text), README w/ disclaimer, firewall note
+- [x] ruff + pytest config, smoke test
 
 ## Milestone 2: Server
 - [ ] `Hub` state: rooms, conns, bans, limits (→ specs/server.md)
