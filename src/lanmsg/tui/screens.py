@@ -45,8 +45,9 @@ class InputModal(ModalScreen[str | None]):
         self.placeholder = placeholder
 
     def compose(self) -> ComposeResult:
-        with Vertical(classes="dialog"):
-            yield Label(self.prompt)
+        with Vertical(classes="dialog") as box:
+            box.border_title = "Input"
+            yield Label(self.prompt, classes="prompt")
             yield Input(self.value, placeholder=self.placeholder, id="modal-input")
             with Horizontal(classes="buttons"):
                 yield Button("OK", variant="primary", id="ok")
@@ -78,8 +79,9 @@ class ConfirmModal(ModalScreen[bool]):
         self.prompt = prompt
 
     def compose(self) -> ComposeResult:
-        with Vertical(classes="dialog"):
-            yield Label(self.prompt)
+        with Vertical(classes="dialog") as box:
+            box.border_title = "Confirm"
+            yield Label(self.prompt, classes="prompt")
             with Horizontal(classes="buttons"):
                 yield Button("Yes (y)", variant="error", id="yes")
                 yield Button("No (n)", id="no")
@@ -96,9 +98,10 @@ class HelpModal(ModalScreen[None]):
     BINDINGS = [Binding("escape,question_mark,q", "close", "Close")]
 
     def compose(self) -> ComposeResult:
-        with Vertical(classes="dialog wide"):
-            yield Static(HELP)
-            yield Label("[dim]Esc to close[/dim]")
+        with Vertical(classes="dialog wide") as box:
+            box.border_title = "Help"
+            yield Static(HELP.rstrip())
+            yield Label("Esc to close", classes="hint")
 
     def action_close(self) -> None:
         self.dismiss(None)
@@ -112,12 +115,18 @@ class BansScreen(Screen[None]):
         self.hub = hub
 
     def compose(self) -> ComposeResult:
-        yield Static("🚫 Bans — Enter unbans, Esc back", classes="title")
-        yield DataTable(id="bans", cursor_type="row", zebra_stripes=True)
-        yield Footer()
+        yield Static(
+            "[b]Bans[/b]   [dim]Enter unbans highlighted row · Esc back[/dim]",
+            classes="screen-head",
+        )
+        yield DataTable(
+            id="bans", classes="panel", cursor_type="row", zebra_stripes=True, cell_padding=2
+        )
+        yield Footer(show_command_palette=False)
 
     def on_mount(self) -> None:
         table = self.query_one(DataTable)
+        table.border_title = "Bans"
         table.add_columns("kind", "target")
         self.refresh_bans()
 
@@ -132,6 +141,8 @@ class BansScreen(Screen[None]):
             for ip in sorted(ips):
                 where = f"{freq_label(room)} {short_id(room)}"
                 table.add_row("ip@freq", f"{ip} from {where}", key=f"ri|{ip}|{room}")
+        n = table.row_count
+        table.border_subtitle = f"{n} ban(s)" if n else "no bans"
 
     def on_data_table_row_selected(self, event: DataTable.RowSelected) -> None:
         key = str(event.row_key.value)
@@ -158,16 +169,19 @@ class TuneScreen(Screen[None]):
 
     def compose(self) -> ComposeResult:
         yield Static(
-            f"👁 TUNED IN  {freq_label(self.room)} {short_id(self.room)} — "
-            "clients see a “visible to host” banner",
-            classes="title tuned",
+            f"[b]TUNED IN[/b]   {freq_label(self.room)}  {short_id(self.room)}\n"
+            'Clients on this freq see a "visible to host" banner. '
+            "Content shown here only, never logged.",
+            classes="banner",
         )
-        yield RichLog(id="feed", wrap=True, markup=False, highlight=False)
+        yield RichLog(id="feed", classes="panel", wrap=True, markup=False, highlight=False)
         yield Input(placeholder="HOST reply (Enter to send, Esc to tune out)", id="reply")
-        yield Footer()
+        yield Footer(show_command_palette=False)
 
     def on_mount(self) -> None:
         feed = self.query_one("#feed", RichLog)
+        feed.border_title = "Live feed"
+        feed.border_subtitle = "decrypted admin copies"
         if self.hub.tune_in(self.room) or self.room in self.hub.tuned:
             feed.write(Text("Tuned in. Showing messages from now on.", style="dim"))
         else:

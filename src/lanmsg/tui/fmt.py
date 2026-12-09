@@ -32,6 +32,18 @@ def signal_bar(msgs_per_min: int) -> str:
     return BARS[:n].ljust(len(BARS))
 
 
+def mark_text(tuned: bool, banned: bool, sep: str = " ") -> Text:
+    """Text badges for a freq: TUNED (reverse yellow), BANNED (red)."""
+    out = Text()
+    if tuned:
+        out.append("TUNED", style="bold reverse yellow")
+    if banned:
+        if out:
+            out.append(sep)
+        out.append("BANNED", style="bold red")
+    return out
+
+
 def ago(seconds: float) -> str:
     s = max(0, int(seconds))
     if s < 60:

@@ -18,6 +18,7 @@ from lanmsg.tui.fmt import (
     clock_str,
     event_line,
     freq_label,
+    mark_text,
     short_id,
     signal_bar,
 )
@@ -53,31 +54,46 @@ class _BufferHandler(logging.Handler):
 class LanmsgApp(App[None]):
     TITLE = "lanmsg"
     CSS = """
-    #top { height: 1; background: $primary; color: $text; padding: 0 1; }
-    #disclaimer { height: 1; color: $text-muted; padding: 0 1; }
-    #main { height: 1fr; }
-    #dial { width: 3fr; }
-    #side { width: 2fr; border-left: solid $primary; }
+    Screen { background: $background; }
+    #header { height: 1; background: $boost; padding: 0 1; }
+    #brand { width: auto; }
+    #urls { width: 1fr; text-align: right; color: $text-muted; }
+    #disclaimer { height: auto; color: $text-muted; padding: 0 1; margin-bottom: 1; }
+    #main { height: 1fr; padding: 0 1; }
+    .panel { border: round $primary 50%; border-title-color: $text-muted;
+             border-subtitle-color: $text-muted; background: $background; }
+    .panel:focus-within { border: round $accent; border-title-color: $accent;
+                          border-title-style: bold; }
+    #dial { width: 3fr; height: 1fr; }
+    #side { width: 2fr; min-width: 40; margin-left: 1; }
     #detail { height: auto; padding: 0 1; }
     #conns { height: 1fr; }
-    #log { height: 10; border-top: solid $primary; }
-    #status { height: 1; background: $panel; padding: 0 1; }
-    .title { height: 1; background: $primary; padding: 0 1; }
-    .tuned { background: $warning; color: $background; }
-    #feed { height: 1fr; }
+    #log { height: 30%; min-height: 7; max-height: 14; margin: 0 1; padding: 0 1; }
+    #status { height: 1; background: $boost; padding: 0 1; margin-top: 1; }
+    DataTable, RichLog { scrollbar-size-vertical: 1; scrollbar-background: $background; }
+    DataTable > .datatable--header { color: $text-muted; background: $background; }
+    .banner { height: auto; padding: 1 2; margin: 1 1 0 1; background: $warning;
+              color: $background; }
+    .screen-head { height: auto; padding: 1 2 0 2; }
+    #feed { height: 1fr; margin: 1 1 0 1; padding: 0 1; }
+    #reply { margin: 1 1 1 1; }
+    #bans { height: 1fr; margin: 1 1 0 1; }
     InputModal, ConfirmModal, HelpModal { align: center middle; }
-    .dialog { width: 60; height: auto; border: thick $primary; background: $surface;
-              padding: 1 2; }
-    .dialog.wide { width: 80; }
-    .buttons { height: auto; margin-top: 1; }
-    .buttons Button { margin-right: 2; }
+    .dialog { width: 64; max-width: 90%; height: auto; max-height: 90%;
+              border: round $primary; border-title-color: $primary;
+              border-title-style: bold; background: $surface; padding: 1 2; }
+    .dialog.wide { width: 84; }
+    .dialog .prompt { margin-bottom: 1; }
+    .dialog .hint { margin-top: 1; color: $text-muted; }
+    .buttons { height: auto; margin-top: 1; align-horizontal: right; }
+    .buttons Button { margin-left: 2; }
     """
     BINDINGS = [
         Binding("t", "tune", "Tune in"),
         Binding("b", "ban_room", "Ban freq"),
         Binding("u", "unban_room", "Unban"),
         Binding("k", "kick", "Kick"),
-        Binding("i", "ban_ip_room", "Ban IP@freq"),
+        Binding("i", "ban_ip_room", "Ban IP@freq", show=False),
         Binding("I", "ban_ip", "Ban IP", show=False),
         Binding("s", "station", "Station"),
         Binding("S", "station_all", "Station all", show=False),
@@ -113,28 +129,36 @@ class LanmsgApp(App[None]):
     # ---- layout -------------------------------------------------------------
 
     def compose(self) -> ComposeResult:
-        urls = "  ".join(self.urls) or "(no server)"
-        yield Static(f"📻 lanmsg ON AIR   join: {urls}", id="top")
+        urls = "   ".join(self.urls) or "(no server)"
+        with Horizontal(id="header"):
+            yield Static("[b]lanmsg[/b]  [b reverse red] ON AIR [/]", id="brand")
+            yield Static(f"join  [b]{urls}[/b]", id="urls")
         yield Static(SHORT_DISCLAIMER, id="disclaimer")
         with Horizontal(id="main"):
-            yield DataTable(id="dial", cursor_type="row", zebra_stripes=True)
+            yield DataTable(id="dial", classes="panel", cursor_type="row", zebra_stripes=True)
             with Vertical(id="side"):
-                yield Static("No freq selected.", id="detail")
-                yield DataTable(id="conns", cursor_type="row")
-        yield RichLog(id="log", wrap=False, markup=False, max_lines=1000)
+                yield Static("No freq selected.", id="detail", classes="panel")
+                yield DataTable(id="conns", classes="panel", cursor_type="row", cell_padding=2)
+        yield RichLog(id="log", classes="panel", wrap=False, markup=False, max_lines=1000)
         yield Static(id="status")
-        yield Footer()
+        yield Footer(show_command_palette=False)
 
     def on_mount(self) -> None:
         dial = self.query_one("#dial", DataTable)
-        dial.add_column("", key="mark", width=2)
+        dial.border_title = "Dial"
+        dial.add_column("", key="mark", width=6)
         dial.add_column("freq", key="freq")
         dial.add_column("id", key="id")
         dial.add_column("users", key="users")
         dial.add_column("msg/min", key="rate")
         dial.add_column("signal", key="signal")
         conns = self.query_one("#conns", DataTable)
+        conns.border_title = "Connections"
         conns.add_columns("conn", "ip", "joined")
+        self.query_one("#detail", Static).border_title = "Frequency"
+        self.query_one("#log", RichLog).border_title = "Events"
+        self.query_one("#log", RichLog).border_subtitle = "metadata only"
+        dial.focus()
         root = logging.getLogger()
         root.addHandler(self._log_handler)
         self.run_worker(self._consume_events(), name="events", exclusive=False)
@@ -220,9 +244,8 @@ class LanmsgApp(App[None]):
         prev = self.selected_room()
         dial.clear()
         for s in self._stats:
-            mark = "👁" if s["tuned"] else ("🚫" if s["banned"] else "")
             dial.add_row(
-                mark,
+                mark_text(s["tuned"], s["banned"]),
                 freq_label(s["room"]),
                 short_id(s["room"]),
                 str(s["users"]),
@@ -241,16 +264,26 @@ class LanmsgApp(App[None]):
         conns.clear()
         s = next((x for x in self._stats if x["room"] == room), None)
         if room is None or s is None:
-            detail.update("No freq selected." if self._stats else "No active freqs.")
+            detail.update(
+                "[dim]No freq selected.[/dim]"
+                if self._stats
+                else "[dim]No active freqs.\nShare a join URL to get started.[/dim]"
+            )
+            detail.border_subtitle = ""
+            conns.border_subtitle = ""
             return
         now = self.hub.clock()
-        flags = " ".join(f for f, on in (("👁 TUNED", s["tuned"]), ("🚫 BANNED", s["banned"])) if on)
+        flags = mark_text(s["tuned"], s["banned"], sep="  ").markup
+        rate = f"{s['msg_count']}  [dim]({s['msgs_per_min']}/min)[/dim]"
         detail.update(
-            f"[b]{freq_label(room)}[/b]  {flags}\n"
-            f"id {room}\n"
-            f"up {ago(now - s['created'])} · users {s['users']} · "
-            f"msgs {s['msg_count']} ({s['msgs_per_min']}/min)"
+            f"[b]{freq_label(room)}[/b]   {flags}\n"
+            f"[dim]{room}[/dim]\n\n"
+            f"[dim]uptime[/dim] {ago(now - s['created'])}\n"
+            f"[dim]users [/dim] {s['users']}\n"
+            f"[dim]msgs  [/dim] {rate}"
         )
+        detail.border_subtitle = short_id(room)
+        conns.border_subtitle = f"{len(s['conns'])} conn(s)  [dim]tab to focus[/dim]"
         for c in s["conns"]:
             joined = ago(now - c["joined_at"]) if c["joined_at"] is not None else "?"
             conns.add_row(c["id"], c["ip"], joined, key=c["id"])
@@ -260,12 +293,23 @@ class LanmsgApp(App[None]):
     def _refresh_status(self) -> None:
         st = self.hub.settings
         n, secs = st.rate
-        lock = "[b red]LOCKED[/]" if st.locked else "open"
-        self.query_one("#status", Static).update(
-            f"conns {len(self.hub.conns)} · freqs {len(self.hub.rooms)} · {lock} · "
-            f"max users/freq {st.max_users} · rate {n}/{secs:g}s · "
-            f"bans {len(self.hub.banned_rooms)}f/{len(self.hub.banned_ips)}ip"
+        lock = "[b reverse red] LOCKED [/]" if st.locked else "[b green]open[/]"
+        fields = (
+            ("conns", f"[b]{len(self.hub.conns)}[/b]"),
+            ("freqs", f"[b]{len(self.hub.rooms)}[/b]"),
+            ("server", lock),
+            ("max/freq", f"[b]{st.max_users}[/b]"),
+            ("rate", f"[b]{n}/{secs:g}s[/b]"),
+            (
+                "bans",
+                f"[b]{len(self.hub.banned_rooms)}[/b] freq [b]{len(self.hub.banned_ips)}[/b] ip",
+            ),
         )
+        self.query_one("#status", Static).update(
+            "   ".join(f"[dim]{k}[/dim] {v}" for k, v in fields)
+        )
+        dial = self.query_one("#dial", DataTable)
+        dial.border_subtitle = f"{len(self._stats)} active" if self._stats else "no active freqs"
 
     def on_data_table_row_highlighted(self, event: DataTable.RowHighlighted) -> None:
         if event.data_table.id == "dial":

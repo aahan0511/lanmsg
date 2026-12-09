@@ -176,3 +176,18 @@ async def test_quit_confirm_when_conns():
         await pilot.press("Q", "y")
         await pilot.pause()
     assert app.return_code == 0
+
+
+async def test_text_marks_and_panels():
+    hub = Hub()
+    app = LanmsgApp(hub)
+    async with app.run_test(size=(100, 30)) as pilot:
+        join(hub, R1)
+        hub.tune_in(R1)
+        app.refresh_all()
+        await pilot.pause()
+        dial = app.query_one("#dial", DataTable)
+        assert str(dial.get_row(R1)[0]) == "TUNED"
+        assert dial.border_title == "Dial"
+        assert app.query_one("#log", RichLog).border_title == "Events"
+        hub.tune_out(R1)
