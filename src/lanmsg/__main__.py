@@ -59,8 +59,38 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    build_parser().parse_args(argv)
-    print("lanmsg: server not implemented yet", file=sys.stderr)
+    args = build_parser().parse_args(argv)
+
+    import uvicorn
+
+    from lanmsg.app import create_app
+    from lanmsg.hub import MAX_FRAME, Hub, Settings
+    from lanmsg.net import join_urls, port_free
+
+    if not port_free(args.host, args.port):
+        print(
+            f"lanmsg: port {args.port} on {args.host} is busy; try --port <other>",
+            file=sys.stderr,
+        )
+        return 1
+    hub = Hub(Settings(max_users=args.max_users, rate=args.rate))
+    config = uvicorn.Config(
+        create_app(hub),
+        host=args.host,
+        port=args.port,
+        ws_max_size=MAX_FRAME,
+        access_log=False,
+        log_level="warning",
+    )
+    if not args.headless:
+        print("lanmsg: admin TUI not implemented yet; running headless", file=sys.stderr)
+    print(f"lanmsg {__version__} ON AIR. {DISCLAIMER}", flush=True)
+    for url in join_urls(args.host, args.port):
+        print(f"  join: {url}", flush=True)
+    try:
+        uvicorn.Server(config).run()
+    except KeyboardInterrupt:
+        pass
     return 0
 
 

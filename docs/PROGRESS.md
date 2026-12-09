@@ -1,5 +1,5 @@
 # Progress
-Now: M2 server
+Now: M3 web client
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
@@ -8,11 +8,11 @@ Now: M2 server
 - [x] ruff + pytest config, smoke test
 
 ## Milestone 2: Server
-- [ ] `Hub` state: rooms, conns, bans, limits (→ specs/server.md)
-- [ ] FastAPI static serving + `/ws` protocol (→ specs/protocol.md)
-- [ ] Rate limit, max users, lock, bans enforced
-- [ ] Tune-in: `monitor`/`hpk`/`copy`/`host` frames (→ specs/crypto.md)
-- [ ] Tests: join/relay/presence/ban/kick/station/limits
+- [x] `Hub` state: rooms, conns, bans, limits (→ specs/server.md)
+- [x] FastAPI static serving + `/ws` protocol (→ specs/protocol.md)
+- [x] Rate limit, max users, lock, bans enforced
+- [x] Tune-in: `monitor`/`hpk`/`copy`/`host` frames (→ specs/crypto.md)
+- [x] Tests: join/relay/presence/ban/kick/station/limits
 
 ## Milestone 3: Web client
 - [ ] Vendor tweetnacl.js + highlight.js into `web/vendor/`

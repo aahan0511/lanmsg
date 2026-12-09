@@ -31,10 +31,12 @@
 - `tune_in(room)` / `tune_out(room)` — send `monitor`, collect `hpk`, decrypt `copy` frames → `content` events to TUI subscriber only (never logged).
 - `host_send(room, text)` — box envelope per conn w/ its `client_epk`, send `t:"host"`.
 - `set_locked(bool)` — new joins rejected `locked`; existing stay.
-- `stats()` → snapshot list per room: id, users, msgs/min, ips.
+- `stats()` → snapshot list per room: id, users, msgs/min, msg_count, created, ips, conns, tuned, banned. Sorted by activity.
+- `set_max_users(n)`, `set_rate(n, secs)` — apply live.
+- Transport: `Conn.outbox` deque + `wake` event; `app.py` writer task drains (slow client never blocks room). Hub is sync.
 
 ## Enforcement order on join
-global IP ban → locked → total conns → conns/IP → room banned → IP banned from room → room full → accept.
+global IP ban (`banned`) → locked → total conns (`server_full`) → conns/IP (`server_full`) → room banned → IP banned from room (`banned`) → room full → accept.
 
 ## Acceptance
 - Two TestClient ws in same room: A msg reaches B, not A.
