@@ -81,9 +81,13 @@ def main(argv: list[str] | None = None) -> int:
         ws_max_size=MAX_FRAME,
         access_log=False,
         log_level="warning",
+        log_config=None if not args.headless else uvicorn.config.LOGGING_CONFIG,
     )
     if not args.headless:
-        print("lanmsg: admin TUI not implemented yet; running headless", file=sys.stderr)
+        from lanmsg.tui import LanmsgApp
+
+        LanmsgApp(hub, config, join_urls(args.host, args.port)).run()
+        return 0
     print(f"lanmsg {__version__} ON AIR. {DISCLAIMER}", flush=True)
     for url in join_urls(args.host, args.port):
         print(f"  join: {url}", flush=True)

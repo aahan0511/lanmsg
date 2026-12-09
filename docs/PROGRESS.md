@@ -1,5 +1,5 @@
 # Progress
-Now: M4 TUI
+Now: M5 CI/release
 
 ## Milestone 1: Scaffold
 - [x] pyproject (hatchling, deps, `lanmsg` entry point), src layout, `uv` lock (→ specs/packaging.md)
@@ -22,9 +22,9 @@ Now: M4 TUI
 - [x] "Visible to host" banner, admin copies, HOST bubbles (`host` frame only)
 
 ## Milestone 4: TUI
-- [ ] Textual app hosting uvicorn in-loop (→ specs/tui.md)
-- [ ] Dial view, freq detail, bans, settings, station msg, join URLs, event log
-- [ ] Tune-in view: live decrypted feed, HOST reply input
+- [x] Textual app hosting uvicorn in-loop (→ specs/tui.md)
+- [x] Dial view, freq detail, bans, settings, station msg, join URLs, event log
+- [x] Tune-in view: live decrypted feed, HOST reply input
 
 ## Milestone 5: CI/release
 - [ ] `ci.yml`, `release.yml`, PyPI trusted publisher setup notes (→ specs/packaging.md)
