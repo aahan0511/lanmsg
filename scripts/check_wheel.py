@@ -11,6 +11,7 @@ REQUIRED = [
     "lanmsg/web/css/app.css",
     "lanmsg/web/js/app.js",
     "lanmsg/web/js/crypto.js",
+    "lanmsg/web/js/kdf-worker.js",
     "lanmsg/web/vendor/nacl-fast.min.js",
     "lanmsg/web/vendor/highlight.min.js",
     "lanmsg/web/vendor/LICENSES.txt",

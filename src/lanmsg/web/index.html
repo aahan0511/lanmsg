@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>lanmsg</title>
 <link rel="icon" href="data:,">
@@ -14,59 +14,120 @@
 <body>
 
 <main id="join" class="screen">
-  <div class="join-card">
-    <div class="logo">📻</div>
-    <h1>lanmsg</h1>
-    <p class="tag">LAN radio chat · end-to-end encrypted</p>
-    <form id="join-form" autocomplete="off">
-      <label for="code">Frequency</label>
+  <div class="join-panel">
+    <header class="brand">
+      <h1 class="wordmark">lanmsg</h1>
+      <p class="tag">Encrypted chat for everyone on this network. Pick a secret phrase as your frequency; anyone tuned to the same phrase hears you.</p>
+    </header>
+
+    <div class="dial" id="dial" aria-hidden="true">
+      <div class="dial-scale">
+        <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span>
+      </div>
+      <div class="dial-ticks"></div>
+      <div class="dial-needle" id="needle"></div>
+    </div>
+
+    <form id="join-form" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+      <div class="field-head">
+        <label for="code">Frequency</label>
+        <span id="dial-status" class="dial-status" aria-live="polite"><span class="lamp" id="lamp"></span><span id="dial-text">Off air</span></span>
+      </div>
       <div class="code-row">
-        <input id="code" type="password" placeholder="Tune in… (any secret phrase)" spellcheck="false" autocomplete="off" autofocus>
-        <button type="button" id="code-show" class="ghost" title="Show / hide">👁</button>
+        <input id="code" type="text" class="masked" placeholder="Any secret phrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" autofocus>
+        <button type="button" id="code-show" class="icon-btn" title="Show frequency" aria-label="Show frequency" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="eye-open" cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+        </button>
       </div>
       <button type="submit" id="join-btn" class="primary">Tune in</button>
-      <div id="tuning" class="tuning" hidden><span class="spinner"></span> tuning… <span id="tuning-pct">0%</span></div>
       <p id="join-error" class="error" role="alert"></p>
     </form>
-    <div class="disclaimer">
+
+    <p class="disclaimer">
       Provided as-is, no warranty. Authors/hosts not responsible for any use or misuse. You are
       responsible for following applicable laws and network policies. Messages are end-to-end
       encrypted with your frequency; the host can see who connects, and may tune in to read a
-      frequency — you will always see "👁 visible to host" when they do.
-    </div>
-    <p class="license">lanmsg · AGPL-3.0-or-later · no data stored · refresh = fresh start</p>
+      frequency. You will always see "visible to host" when they do.
+    </p>
+    <p class="license">AGPL-3.0-or-later. Nothing is stored; refreshing starts fresh.</p>
   </div>
 </main>
 
 <main id="chat" class="screen" hidden>
   <header class="bar">
-    <span class="bar-logo">📻</span>
-    <div class="bar-info">
+    <div class="station-id">
+      <span class="bar-mark">lanmsg</span>
+      <span class="lamp on" aria-hidden="true"></span>
       <button type="button" id="freq" class="freq" title="Show / hide frequency">••••</button>
       <span id="count" class="count"></span>
     </div>
-    <div class="nick-wrap">
-      <button type="button" id="nick-chip" class="nick-chip" title="Change nick"></button>
-      <form id="nick-form" class="nick-form" hidden>
-        <input id="nick-input" maxlength="32" spellcheck="false" autocomplete="off">
-        <button type="button" id="nick-roll" class="ghost" title="New color">🎲</button>
-        <button type="submit" class="ghost" title="Save">✓</button>
-      </form>
+    <div class="bar-right">
+      <div class="nick-wrap">
+        <button type="button" id="nick-chip" class="nick-chip" title="Change nick"></button>
+        <form id="nick-form" class="nick-form" hidden>
+          <input id="nick-input" type="text" maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" aria-label="Nick">
+          <button type="button" id="nick-roll" class="text-btn" title="Pick another color">Color</button>
+          <button type="submit" class="text-btn strong">Save</button>
+        </form>
+      </div>
+      <button type="button" id="leave" class="leave" title="Leave frequency">Leave</button>
     </div>
-    <button type="button" id="leave" class="leave" title="Leave frequency">Leave</button>
   </header>
-  <div id="host-banner" class="banner host" hidden>👁 Visible to host — the host can read this frequency</div>
-  <div id="lost-banner" class="banner lost" hidden>signal lost, retuning…</div>
+  <div id="host-banner" class="banner host" role="status" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span><strong>Visible to host.</strong> The host can read this frequency.</span>
+  </div>
+  <div id="lost-banner" class="banner lost" hidden>Signal lost, retuning…</div>
   <section id="log" class="log" aria-live="polite"></section>
-  <button type="button" id="new-pill" class="new-pill" hidden>↓ new</button>
+  <button type="button" id="new-pill" class="new-pill" hidden>New messages</button>
   <footer class="composer">
-    <div class="emoji-wrap">
-      <button type="button" id="emoji-btn" class="ghost emoji-btn" title="Emoji">😊</button>
-      <div id="emoji-pop" class="emoji-pop" hidden></div>
+    <div class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="input">
+      <button type="button" class="fmt" data-fmt="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button type="button" class="fmt" data-fmt="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i class="serif">I</i></button>
+      <button type="button" class="fmt" data-fmt="strike" title="Strikethrough (Ctrl+Shift+X)" aria-label="Strikethrough"><s>S</s></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button type="button" class="fmt" data-fmt="code" title="Inline code (Ctrl+E)" aria-label="Inline code">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></svg>
+      </button>
+      <button type="button" class="fmt" data-fmt="block" title="Code block (Ctrl+Shift+`)" aria-label="Code block">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M10 9.5L7.5 12l2.5 2.5M14 9.5l2.5 2.5-2.5 2.5"/></svg>
+      </button>
+      <label class="lang">
+        <span class="sr-only">Code block language</span>
+        <select id="lang" title="Code block language">
+          <option value="">Auto</option>
+          <option value="bash">Bash</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="csharp">C#</option>
+          <option value="css">CSS</option>
+          <option value="diff">Diff</option>
+          <option value="go">Go</option>
+          <option value="xml">HTML / XML</option>
+          <option value="java">Java</option>
+          <option value="javascript">JavaScript</option>
+          <option value="json">JSON</option>
+          <option value="kotlin">Kotlin</option>
+          <option value="lua">Lua</option>
+          <option value="php">PHP</option>
+          <option value="python">Python</option>
+          <option value="ruby">Ruby</option>
+          <option value="rust">Rust</option>
+          <option value="sql">SQL</option>
+          <option value="swift">Swift</option>
+          <option value="typescript">TypeScript</option>
+          <option value="yaml">YAML</option>
+        </select>
+      </label>
+      <span class="hint">Enter to send, Shift+Enter for a new line</span>
     </div>
-    <textarea id="input" rows="1" placeholder="Message" maxlength="16000" spellcheck="true"></textarea>
-    <span id="counter" class="counter" hidden></span>
-    <button type="button" id="send" class="send" title="Send (Enter)">➤</button>
+    <div class="compose-box">
+      <div id="input" class="editor" role="textbox" aria-multiline="true" aria-label="Message" data-placeholder="Message" contenteditable="true" spellcheck="true" autocapitalize="sentences" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
+      <span id="counter" class="counter" hidden></span>
+      <button type="button" id="send" class="send" title="Send (Enter)" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </div>
   </footer>
 </main>
 
@@ -74,7 +135,6 @@
 <script src="/static/vendor/highlight.min.js"></script>
 <script src="/static/js/crypto.js"></script>
 <script src="/static/js/md.js"></script>
-<script src="/static/js/emoji.js"></script>
 <script src="/static/js/app.js"></script>
 </body>
 </html>

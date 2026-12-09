@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   var nacl = root.nacl;
-  var ITERS = 50000;
+  var ITERS = 20000;
   var enc = new TextEncoder();
   var dec = new TextDecoder("utf-8", { fatal: true });
   var KEY_SALT = enc.encode("lanmsg/v1/key");
@@ -83,7 +83,7 @@
     block.set(salt, 0);
     block[salt.length + 3] = 1;
     var u = hmac(block), t = u.slice();
-    var done = 1, CHUNK = 5000;
+    var done = 1, CHUNK = 1000;
     return new Promise(function (resolve) {
       function step() {
         var end = Math.min(iters, done + CHUNK);

@@ -7,7 +7,7 @@ from base64 import b64encode
 from nacl.public import Box, PrivateKey
 from nacl.secret import SecretBox
 
-ITERS = 50_000
+ITERS = 20_000
 
 
 def derive(code: str) -> bytes:
